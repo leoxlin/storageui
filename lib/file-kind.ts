@@ -105,6 +105,7 @@ const TEXT_EXTENSIONS = new Set([
   "gql",
   "proto",
   "prisma",
+  "containerfile",
   "dockerfile",
   "makefile",
   "cmake",
@@ -121,6 +122,7 @@ const TEXT_EXTENSIONS = new Set([
 
 // Extension-less filenames we still treat as text.
 const TEXT_FILENAMES = new Set([
+  "containerfile",
   "dockerfile",
   "makefile",
   "license",

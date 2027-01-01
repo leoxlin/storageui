@@ -26,19 +26,19 @@
 
 ## 快速开始
 
-### Docker
+### Podman
 
-已在 Docker Hub 发布预构建镜像。拉取后配合环境变量运行：
+推送到 `main` 的更改若影响镜像，GitHub Actions 会将 AMD64 和 ARM64 镜像发布到 GitHub Container Registry（GHCR）。拉取后配合环境变量运行：
 
 ```bash
-docker pull hahahumble/storageui
+podman pull ghcr.io/leoxlin/storageui:latest
 
-docker run -d \
+podman run -d \
   --name storage-ui \
   --restart unless-stopped \
   -p 3000:3000 \
   --env-file .env \
-  hahahumble/storageui
+  ghcr.io/leoxlin/storageui:latest
 ```
 
 运行前创建一个 `.env` 文件并填写 `STORAGE_1_*` 变量（参考 `.env.example`）。

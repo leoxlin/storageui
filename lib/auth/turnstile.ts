@@ -7,7 +7,7 @@ const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
  *
  * Read at request time and handed to the client as a prop rather than through a
  * `NEXT_PUBLIC_` variable: those are inlined at build time, and the published
- * Docker image is built before anyone's keys exist. The site key is not secret.
+ * container image is built before anyone's keys exist. The site key is not secret.
  */
 export function turnstileSiteKey(): string | null {
   const siteKey = process.env.TURNSTILE_SITE_KEY
