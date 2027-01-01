@@ -740,7 +740,7 @@ export function FileSystem({
           // A synthesized generic name, so files with branded icons
           // (biome.json, next.config.ts, CLAUDE.md, …) don't lend them to
           // the whole type; extensionless names keep their own icon
-          // (Dockerfile, Makefile).
+          // (Containerfile, Makefile).
           iconFileName: extension ? `file.${extension}` : file.name,
           label: MIME_TYPE_LABELS[mime] ?? mime,
           mime,

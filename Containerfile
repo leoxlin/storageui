@@ -1,8 +1,6 @@
-# syntax=docker/dockerfile:1
-
 # ─── Dependencies ─────────────────────────────────────────────────────────────
 # Installed for the target platform so native modules (sharp) match the image.
-FROM oven/bun:1.3.14 AS dependencies
+FROM docker.io/oven/bun:1.3.14 AS dependencies
 WORKDIR /app
 
 COPY package.json bun.lock ./
@@ -12,13 +10,7 @@ COPY tests/dependency-security.test.mjs ./tests/
 RUN bun run test:security:dependencies
 
 # ─── Build ────────────────────────────────────────────────────────────────────
-# Runs on the build host's own platform: under QEMU (the arm64 half of a
-# multi-arch build on amd64 runners) Bun crashes with SIGTRAP in `next build`.
-FROM --platform=$BUILDPLATFORM oven/bun:1.3.14 AS builder
-WORKDIR /app
-
-COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
+FROM dependencies AS builder
 
 # NEXT_PUBLIC_* values are inlined into the client bundle at build time, so they
 # must be provided here (not at runtime). Override with --build-arg as needed.
@@ -35,7 +27,7 @@ RUN bun run build
 
 # ─── Runtime ──────────────────────────────────────────────────────────────────
 # Node enforces the socket hooks used by the private-endpoint SSRF guard.
-FROM node:24.16.0-bookworm-slim AS runner
+FROM docker.io/library/node:24.16.0-bookworm-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production \

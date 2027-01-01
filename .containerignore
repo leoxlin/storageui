@@ -25,6 +25,12 @@ yarn-error.log*
 # OS files
 .DS_Store
 
-# Docker
-Dockerfile
-.dockerignore
+# Container build files and documentation
+Containerfile
+.containerignore
+.github
+docs
+public/readme
+**/*.md
+**/*.test.mjs
+!tests/dependency-security.test.mjs

@@ -26,19 +26,19 @@ Open-source file browser for S3, R2, and other storage backends. Browse, preview
 
 ## Quick Start
 
-### Docker
+### Podman
 
-A prebuilt image is published on Docker Hub. Pull it, then run with your environment variables:
+Pushes to `main` that affect the image publish AMD64 and ARM64 builds to GitHub Container Registry (GHCR). Pull the image and run it with your environment variables:
 
 ```bash
-docker pull hahahumble/storageui
+podman pull ghcr.io/leoxlin/storageui:latest
 
-docker run -d \
+podman run -d \
   --name storage-ui \
   --restart unless-stopped \
   -p 3000:3000 \
   --env-file .env \
-  hahahumble/storageui
+  ghcr.io/leoxlin/storageui:latest
 ```
 
 Create a `.env` file with the `STORAGE_1_*` variables (see [`.env.example`](.env.example)) before running.
@@ -58,7 +58,7 @@ mise run setup
 mise run dev
 ```
 
-Mise pins Node.js and Bun for this project. Production uses Node.js (`npm start`), whose socket hooks enforce private-endpoint protection for UI-added connections; the Docker image uses Node.js as well. Setup installs the locked dependencies and creates `.env.local` if it does not already exist.
+Mise pins Node.js and Bun for this project. Production uses Node.js (`npm start`), whose socket hooks enforce private-endpoint protection for UI-added connections; the container image uses Node.js as well. Setup installs the locked dependencies and creates `.env.local` if it does not already exist.
 
 Open `http://localhost:3000`. You can add a storage connection from the UI, or preconfigure server-side buckets by filling the `STORAGE_1_*` variables in `.env.local`.
 
